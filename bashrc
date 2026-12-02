@@ -7,7 +7,7 @@ case $- in
 esac
 
 # Source global definitions
-if [ -f /etc/bashrc ]; then
+if [[ -f /etc/bashrc ]]; then
     . /etc/bashrc
 fi
 
@@ -40,7 +40,7 @@ shopt -s checkwinsize
 shopt -s globstar
 
 # make less more friendly for non-text input files, see lesspipe(1)
-[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+[[ -x /usr/bin/lesspipe ]] && eval "$(SHELL=/bin/sh lesspipe)"
 
 # make stuff go to the correct places
 PYTHON_HISTORY=~/.local/state/python/history
@@ -56,25 +56,27 @@ QT_IM_MODULE=ibus
 GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
 # set variable identifying the chroot you work in (used in the prompt below)
-if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
+if [[ -z "${debian_chroot:-}" ]] && [[ -r /etc/debian_chroot ]]; then
     debian_chroot=$(cat /etc/debian_chroot)
 fi
 
-if [ -f ~/.aliases ]; then
-    . ~/.aliases
+if [[ -d ~/.bashrc.d ]]; then
+	for rc in ~/.bashrc.d/*; do
+		[[ -f "$rc" ]] && . "$rc"
+	done
 fi
 
 # enable programmable completion features (you don't need to enable
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
 # sources /etc/bash.bashrc).
 if ! shopt -oq posix; then
-  if [ -f /usr/share/bash-completion/bash_completion ]; then
+  if [[ -f /usr/share/bash-completion/bash_completion ]]; then
     . /usr/share/bash-completion/bash_completion
-  elif [ -f /etc/bash_completion ]; then
+  elif [[ -f /etc/bash_completion ]]; then
     . /etc/bash_completion
   fi
 fi
 
 . "$HOME/.cargo/env"
 
-[ -f "/home/humanoid_human/.ghcup/env" ] && . "/home/humanoid_human/.ghcup/env" # ghcup-env
+[[ -f "/home/humanoid_human/.ghcup/env" ]] && . "/home/humanoid_human/.ghcup/env" # ghcup-env

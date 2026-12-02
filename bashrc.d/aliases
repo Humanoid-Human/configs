@@ -1,0 +1,75 @@
+# vim: filetype=bash
+
+# common command shortcuts
+alias ll='ls -gFh --group-directories-first'
+alias la='ls -A'
+alias nv='nvim'
+alias c='clear'
+alias r='clear && ll'
+alias ra='clear && ll -A'
+alias ob='nvim ~/.bashrc'
+alias oa='nvim ~/.bashrc.d/aliases'
+alias sb='. ~/.bashrc'
+
+function f {
+	cd "$@" && clear && ls -gFh --group-directories-first
+}
+
+# git
+alias gs='git status'
+alias ga='git add'
+alias gaa='git add -A'
+alias gc='git commit'
+alias gcm='git commit -m'
+alias gca='git commit --amend --no-edit'
+
+# convert markdown to pdf using pandoc, with pandoc config
+function mdpdf() {
+	pandoc "${*}" -dprose-pdf "${*%.md}.pdf"
+}
+
+# mark a directory to travel back to
+function mark {
+	index=0; [[ -n $1 ]] && index=$1
+	export MARK_PATH[${index}]="$(pwd)"
+}
+
+function go {
+	index=0; [[ -n $1 ]] && index=$1
+	cd "${MARK_PATH[${index}]}"
+}
+
+# timer that takes minutes
+function timer() {
+	t=0
+	stop_t=$(($1 * 60))
+
+	while [[ ${t} -lt ${stop_t} ]]; do
+		# minutes:seconds / minutes:00
+		printf "%d:%02d/%d:00" $((t / 60)) $((t % 60)) "$1"
+		sleep 1
+		t=$((t + 1))
+		printf "\033[2K\r"
+	done
+	done_at=$(date +"%H:%M")
+	echo "done at ${done_at}"
+} 
+
+# random number in [1, N]
+function rand() {
+	max=$1
+	num=${RANDOM}
+	while [[ ${num} -ge $((32768 / max * max)) ]]; do
+		num=${RANDOM}
+	done
+	echo $((num % max + 1))
+}
+
+# colours
+alias rg='rg --hyperlink-format=kitty'
+alias grep='grep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias egrep='egrep --color=auto'
+alias ls='ls --color=auto --hyperlink=auto'
+alias dir='dir --color=auto'
+alias vdir='vdir --color=auto'
