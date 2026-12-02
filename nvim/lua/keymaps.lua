@@ -1,6 +1,4 @@
---
--- keymap file
---
+-- keymaps
 
 -- lsp stuff
 vim.keymap.set('n', '<leader>ld', vim.diagnostic.open_float,
@@ -25,7 +23,11 @@ vim.keymap.set('i', 'k',
 	{ expr = true })
 
 -- neotree
-vim.keymap.set('n', '<leader>t', '<cmd>Neotree<cr>')
+vim.keymap.set('n', '<leader>nt', '<cmd>Neotree<cr>')
+vim.keymap.set('n', '<leader>nn', function ()
+	vim.cmd.tabnew()
+	vim.cmd('Neotree current')
+end)
 
 -- telescope
 vim.keymap.set('n', '<leader>ff', '<cmd>Telescope find_files<cr>',
@@ -71,3 +73,6 @@ vim.keymap.set('v', '*', '"ac*<C-r>a*')
 
 -- save
 vim.keymap.set({'n', 'i'}, '<C-S>', vim.cmd.w)
+
+-- save and exit
+vim.keymap.set('n', '<leader>q', function () vim.cmd('wqa') end)
