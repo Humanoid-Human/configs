@@ -21,7 +21,10 @@ alias ga='git add'
 alias gaa='git add -A'
 alias gc='git commit'
 alias gcm='git commit -m'
-alias gca='git commit --amend --no-edit'
+alias gcamend='git commit --amend --no-edit'
+
+# make units save history in the correct place
+alias units='units -H ~/.local/state/units_history'
 
 # convert markdown to pdf using pandoc, with pandoc config
 function mdpdf() {

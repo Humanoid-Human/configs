@@ -23,29 +23,27 @@ PS1='\[\e[38;2;203;166;247m\]\u\[\e[0m\]:\[\e[38;2;245;194;231m\]\w\[\e[0m\]\$ '
 # default text editor
 EDITOR=nvim
 
-# history options
+# some options
+shopt -s checkwinsize
+shopt -s globstar
+
+# make stuff go to the correct places
+XDG_DATA_HOME="~/.local/share"
+XDG_STATE_HOME="~/.local/state"
+XDG_CONFIG_HOME="~/.config"
+PYTHON_HISTORY="~/.local/state/python/history"
+LESSHISTFILE="~/.local/state/less/history"
+HISTFILE="~/local/state/bash/history"
+GHCUP_USE_XDG_DIRS=1
+
+# bash history file stuff
 HISTSIZE=1000
 HISTFILESIZE=2000
-# don't put duplicate lines or lines starting with space in the history.
 HISTCONTROL=ignoreboth
-# append to the history file, don't overwrite it
 shopt -s histappend
-
-# check the window size after each command and, if necessary,
-# update the values of LINES and COLUMNS.
-shopt -s checkwinsize
-
-# the pattern "**" used in a pathname expansion context will
-# match all files and zero or more directories and subdirectories.
-shopt -s globstar
 
 # make less more friendly for non-text input files, see lesspipe(1)
 [[ -x /usr/bin/lesspipe ]] && eval "$(SHELL=/bin/sh lesspipe)"
-
-# make stuff go to the correct places
-PYTHON_HISTORY=~/.local/state/python/history
-LESSHISTFILE=~/.local/state/less/history
-HISTFILE=~/local/state/bash/history
 
 # input stuff
 GTK_IM_MODULE=ibus
@@ -78,5 +76,3 @@ if ! shopt -oq posix; then
 fi
 
 . "$HOME/.cargo/env"
-
-[[ -f "/home/humanoid_human/.ghcup/env" ]] && . "/home/humanoid_human/.ghcup/env" # ghcup-env
