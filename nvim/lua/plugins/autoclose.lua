@@ -7,6 +7,9 @@ return {
 				['>']  = { escape = false },
 				['"']  = { escape = false, close = false },
 				['\''] = { escape = false, close = false },
+				[')']  = { escape = false },
+				[']']  = { escape = false },
+				['}']  = { escape = false },
 			},
 			options = {
 				disabled_filetypes = { 'text', 'markdown' },

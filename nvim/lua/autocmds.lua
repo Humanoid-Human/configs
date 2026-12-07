@@ -2,7 +2,15 @@
 
 vim.api.nvim_create_autocmd(
 	{ 'VimEnter' },
-	{ command = 'Neotree show' }
+	{
+		callback = function ()
+			if vim.bo.filetype == 'netrw' then
+				vim.cmd('Neotree current')
+			else
+				vim.cmd('Neotree show')
+			end
+		end
+	}
 )
 
 vim.api.nvim_create_autocmd(

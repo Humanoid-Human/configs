@@ -1,44 +1,5 @@
 -- keymaps
 
--- lsp stuff
-vim.keymap.set('n', '<leader>ld', vim.diagnostic.open_float,
-	{ desc = "Open diagnostic" })
-vim.keymap.set('n', '<leader>ln', '[d',
-	{ desc = "Next diagnostic"})
-vim.keymap.set('n', '<leader>lp', ']d',
-	{ desc = "Next diagnostic"})
-vim.keymap.set('n', '<leader>lr', vim.lsp.buf.rename,
-	{ desc = "Rename"})
-
--- completion settings
-vim.keymap.set('i', '<C-Space>', vim.lsp.completion.get)
-vim.keymap.set('i', '\t',
-	function () return vim.fn.pumvisible() == 1 and '<C-y>' or '\t' end,
-	{ expr = true })
-vim.keymap.set('i', 'j',
-	function () return vim.fn.pumvisible() == 1 and '<C-n>' or 'j' end,
-	{ expr = true })
-vim.keymap.set('i', 'k',
-	function () return vim.fn.pumvisible() == 1 and '<C-p>' or 'k' end,
-	{ expr = true })
-
--- neotree
-vim.keymap.set('n', '<leader>nt', '<cmd>Neotree<cr>')
-vim.keymap.set('n', '<leader>nn', function ()
-	vim.cmd.tabnew()
-	vim.cmd('Neotree current')
-end)
-
--- telescope
-vim.keymap.set('n', '<leader>ff', '<cmd>Telescope find_files<cr>',
-	{ desc = "find files" })
-vim.keymap.set('n', '<leader>fg', '<cmd>Telescope live_grep<cr>',
-	{ desc = "live grep" })
-vim.keymap.set('n', '<leader>fb', '<cmd>Telescope buffers<cr>',
-	{ desc = "find buffers" })
-vim.keymap.set('n', '<leader>fh', '<cmd>Telescope help_tags<cr>',
-	{ desc = "help tags" })
-
 -- movement works with wrapped lines
 vim.keymap.set('n', 'j', 'gj')
 vim.keymap.set('n', 'k', 'gk')
@@ -71,8 +32,51 @@ vim.keymap.set('v', '{', '"ac{<C-r>a}')
 vim.keymap.set('v', '`', '"ac`<C-r>a`')
 vim.keymap.set('v', '*', '"ac*<C-r>a*')
 
--- save
+-- save/s+q
 vim.keymap.set({'n', 'i'}, '<C-S>', vim.cmd.w)
-
--- save and exit
 vim.keymap.set('n', '<leader>q', function () vim.cmd('wqa') end)
+
+-- go to char (backward)
+vim.keymap.set('n', 't', 'F')
+-- forward is default f
+
+-- lsp stuff
+vim.keymap.set('n', '<leader>ld', vim.diagnostic.open_float,
+	{ desc = "Open diagnostic" })
+vim.keymap.set('n', '<leader>ln', '[d',
+	{ desc = "Next diagnostic"})
+vim.keymap.set('n', '<leader>lp', ']d',
+	{ desc = "Next diagnostic"})
+vim.keymap.set('n', '<leader>lr', vim.lsp.buf.rename,
+	{ desc = "Rename"})
+
+-- completion settings
+vim.keymap.set('i', '<C-Space>', vim.lsp.completion.get)
+vim.keymap.set('i', '\t',
+	function () return vim.fn.pumvisible() == 1 and '<C-y>' or '\t' end,
+	{ expr = true })
+vim.keymap.set('i', 'j',
+	function () return vim.fn.pumvisible() == 1 and '<C-n>' or 'j' end,
+	{ expr = true })
+vim.keymap.set('i', 'k',
+	function () return vim.fn.pumvisible() == 1 and '<C-p>' or 'k' end,
+	{ expr = true })
+
+-- neotree
+vim.keymap.set('n', '<leader>n', function()
+	vim.cmd(vim.bo.filetype == 'neo-tree' and 'wincmd w' or vim.cmd('Neotree'))
+end)
+vim.keymap.set('n', '<leader>N', function ()
+	vim.cmd.tabnew()
+	vim.cmd('Neotree current')
+end)
+
+-- telescope
+vim.keymap.set('n', '<leader>ff', '<cmd>Telescope find_files<cr>',
+	{ desc = "find files" })
+vim.keymap.set('n', '<leader>fg', '<cmd>Telescope live_grep<cr>',
+	{ desc = "live grep" })
+vim.keymap.set('n', '<leader>fb', '<cmd>Telescope buffers<cr>',
+	{ desc = "find buffers" })
+vim.keymap.set('n', '<leader>fh', '<cmd>Telescope help_tags<cr>',
+	{ desc = "help tags" })

@@ -41,6 +41,9 @@ return {
 				visible = true,
 				never_show = { '.git' },
 			},
+			hijack_netrw_behavior = 'open_current',
+			-- probably not necessary due to autocmd, but w/e
+			use_libuv_file_watcher = true,
 		}
 	}
 }

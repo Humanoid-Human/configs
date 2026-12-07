@@ -7,13 +7,16 @@ alias nv='nvim'
 alias c='clear'
 alias r='clear && ll'
 alias ra='clear && ll -A'
-alias ob='nvim ~/.bashrc'
-alias oa='nvim ~/.bashrc.d/aliases'
-alias sb='. ~/.bashrc'
 
 function f {
 	cd "$@" && clear && ls -gFh --group-directories-first
 }
+
+# config files
+alias bashrc='nvim ~/.bashrc'
+alias aliases='nvim ~/.bashrc.d/aliases'
+alias nvconf='nvim ~/.config/nvim'
+alias sb='. ~/.bashrc'
 
 # git
 alias gs='git status'
