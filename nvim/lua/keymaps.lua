@@ -34,11 +34,13 @@ vim.keymap.set('v', '*', '"ac*<C-r>a*')
 
 -- save/s+q
 vim.keymap.set({'n', 'i'}, '<C-S>', vim.cmd.w)
-vim.keymap.set('n', '<leader>q', function () vim.cmd('wqa') end)
+vim.keymap.set('n', '<leader>q', vim.cmd.wqa)
 
--- go to char (backward)
-vim.keymap.set('n', 't', 'F')
--- forward is default f
+-- go to char
+vim.keymap.set('n', '.', 'f')
+vim.keymap.set('n', ',', 'F')
+vim.keymap.set('i', '<C-.>', '<C-o>f')
+vim.keymap.set('i', '<C-,>', '<C-o>F')
 
 -- lsp stuff
 vim.keymap.set('n', '<leader>ld', vim.diagnostic.open_float,
@@ -54,6 +56,9 @@ vim.keymap.set('n', '<leader>lr', vim.lsp.buf.rename,
 vim.keymap.set('i', '<C-Space>', vim.lsp.completion.get)
 vim.keymap.set('i', '\t',
 	function () return vim.fn.pumvisible() == 1 and '<C-y>' or '\t' end,
+	{ expr = true })
+vim.keymap.set('i', '<Enter>',
+	function () return vim.fn.pumvisible() == 1 and '<C-y>' or '<Enter>' end,
 	{ expr = true })
 vim.keymap.set('i', 'j',
 	function () return vim.fn.pumvisible() == 1 and '<C-n>' or 'j' end,

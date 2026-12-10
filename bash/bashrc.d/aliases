@@ -1,7 +1,13 @@
 # vim: filetype=bash
 
+shopt -s expand_aliases
+
+# configuring some stuff
+alias ls='ls --group-directories-first --hyperlink=auto --color=auto'
+alias rg='rg --hyperlink-format=default'
+
 # common command shortcuts
-alias ll='ls -gFh --group-directories-first'
+alias ll='ls -gFh'
 alias la='ls -A'
 alias nv='nvim'
 alias c='clear'
@@ -12,10 +18,15 @@ function f {
 	cd "$@" && clear && ls -gFh --group-directories-first
 }
 
+function doat {
+	cd "$1" && shift && "$@" && cd - > /dev/null
+}
+
 # config files
-alias bashrc='nvim ~/.bashrc'
-alias aliases='nvim ~/.bashrc.d/aliases'
-alias nvconf='nvim ~/.config/nvim'
+alias rcconf='doat ~/configs nvim bash/bashrc'
+alias alconf='doat ~/configs nvim bash/bashrc.d/aliases'
+alias nvconf='doat ~/configs nvim nvim'
+alias oconf='doat ~/configs nvim'
 alias sb='. ~/.bashrc'
 
 # git
@@ -24,7 +35,9 @@ alias ga='git add'
 alias gaa='git add -A'
 alias gc='git commit'
 alias gcm='git commit -m'
-alias gcamend='git commit --amend --no-edit'
+alias gcam='git commit --amend'
+alias gcamno='gcamend --no-edit'
+alias gpull='git pull'
 
 # make units save history in the correct place
 alias units='units -H ~/.local/state/units_history'
@@ -70,12 +83,3 @@ function rand() {
 	done
 	echo $((num % max + 1))
 }
-
-# colours
-alias rg='rg --hyperlink-format=kitty'
-alias grep='grep --color=auto'
-alias fgrep='fgrep --color=auto'
-alias egrep='egrep --color=auto'
-alias ls='ls --color=auto --hyperlink=auto'
-alias dir='dir --color=auto'
-alias vdir='vdir --color=auto'

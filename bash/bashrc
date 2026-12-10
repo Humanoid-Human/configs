@@ -21,20 +21,20 @@ export PATH
 PS1='\[\e[38;2;203;166;247m\]\u\[\e[0m\]:\[\e[38;2;245;194;231m\]\w\[\e[0m\]\$ '
 
 # default text editor
-EDITOR=nvim
+export EDITOR=nvim
 
 # some options
 shopt -s checkwinsize
 shopt -s globstar
 
 # make stuff go to the correct places
-XDG_DATA_HOME="~/.local/share"
-XDG_STATE_HOME="~/.local/state"
-XDG_CONFIG_HOME="~/.config"
-PYTHON_HISTORY="~/.local/state/python/history"
-LESSHISTFILE="~/.local/state/less/history"
-HISTFILE="~/local/state/bash/history"
-GHCUP_USE_XDG_DIRS=1
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_STATE_HOME="$HOME/.local/state"
+export XDG_CONFIG_HOME="$HOME/.config"
+export PYTHON_HISTORY="$HOME/.local/state/python/history"
+export LESSHISTFILE="$HOME/.local/state/less/history"
+export HISTFILE="$HOME/.local/state/bash/history"
+export GHCUP_USE_XDG_DIRS=1
 
 # bash history file stuff
 HISTSIZE=1000
@@ -46,12 +46,12 @@ shopt -s histappend
 [[ -x /usr/bin/lesspipe ]] && eval "$(SHELL=/bin/sh lesspipe)"
 
 # input stuff
-GTK_IM_MODULE=ibus
-XMODIFIERS=@im=ibus
-QT_IM_MODULE=ibus
+export GTK_IM_MODULE=ibus
+export XMODIFIERS=@im=ibus
+export QT_IM_MODULE=ibus
 
 # colored GCC warnings and errors
-GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
+export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
 # set variable identifying the chroot you work in (used in the prompt below)
 if [[ -z "${debian_chroot:-}" ]] && [[ -r /etc/debian_chroot ]]; then
